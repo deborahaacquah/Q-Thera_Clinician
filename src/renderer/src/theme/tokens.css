@@ -1,0 +1,70 @@
+/* Q-Thera design tokens. Colours mirror tailwind.config.js so raw CSS and
+   utility classes stay in sync. Density + text-scale are driven by data
+   attributes set from the settings store. */
+:root {
+  --qt-indigo-deep: #2f1b73;
+  --qt-nav: #17104d;
+  --qt-primary: #5b3fd6;
+  --qt-secondary: #7356e8;
+  --qt-lavender: #f1eeff;
+  --qt-lavender-light: #f8f6ff;
+  --qt-canvas: #f8f7f4;
+  --qt-card: #ffffff;
+  --qt-ink: #20202a;
+  --qt-heading: #12142f;
+  --qt-secondary-text: #696977;
+  --qt-muted: #8a8997;
+  --qt-line: #e4e3e8;
+  --qt-blue: #4069a8;
+  --qt-green: #556b52;
+  --qt-terracotta: #c96f4a;
+  --qt-amber: #b7791f;
+  --qt-danger: #b4443c;
+
+  --qt-radius-card: 18px;
+  --qt-space-unit: 8px;
+  --qt-density-pad: 16px;
+  --qt-text-scale: 1;
+}
+
+:root[data-density='compact'] {
+  --qt-density-pad: 10px;
+}
+
+html {
+  font-size: calc(16px * var(--qt-text-scale));
+}
+
+/* High-contrast mode raises border + text contrast. */
+:root[data-contrast='high'] {
+  --qt-line: #9a99a6;
+  --qt-secondary-text: #3b3b46;
+  --qt-muted: #4a4a56;
+}
+
+:root[data-motion='reduced'] * {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible keyboard focus everywhere. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--qt-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* The continuous Q-Thera "session line" motif used in loaders/empty states. */
+@keyframes qt-line-pulse {
+  0%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dashoffset: 40;
+  }
+}

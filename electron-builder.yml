@@ -1,0 +1,48 @@
+appId: com.qthera.clinician
+productName: Q-Thera Clinician
+copyright: Copyright © 2026 Q-Thera
+directories:
+  buildResources: resources
+  output: release
+files:
+  - out/**/*
+  - resources/**/*
+  - package.json
+extraResources:
+  - from: resources/db
+    to: db
+    filter:
+      - '**/*'
+asarUnpack:
+  - '**/node_modules/sql.js/**'
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: resources/icons/icon.ico
+  artifactName: ${productName}-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Q-Thera Clinician
+  uninstallDisplayName: Q-Thera Clinician ${version}
+  deleteAppDataOnUninstall: false
+portable:
+  artifactName: ${productName}-${version}-portable.${ext}
+mac:
+  category: public.app-category.medical
+  icon: resources/icons/icon.png
+  target:
+    - dmg
+linux:
+  category: Science
+  icon: resources/icons/icon.png
+  target:
+    - AppImage

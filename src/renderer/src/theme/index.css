@@ -1,0 +1,64 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--qt-canvas);
+  color: var(--qt-ink);
+  font-family: 'Inter', 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d7d6de;
+  border-radius: 999px;
+  border: 2px solid var(--qt-canvas);
+}
+
+@layer components {
+  .qt-card {
+    @apply rounded-card border border-line bg-surface-card shadow-card;
+  }
+  .qt-pill {
+    @apply inline-flex items-center gap-1 rounded-pill px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .qt-input {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink
+      placeholder:text-ink-muted focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/30;
+  }
+  .qt-label {
+    @apply mb-1 block text-sm font-medium text-ink-heading;
+  }
+  .qt-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold
+      transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .qt-btn-primary {
+    @apply qt-btn bg-brand-primary text-white hover:bg-brand-secondary;
+  }
+  .qt-btn-secondary {
+    @apply qt-btn border border-line bg-white text-ink-heading hover:bg-brand-lavender-light;
+  }
+  .qt-btn-ghost {
+    @apply qt-btn text-ink-secondary hover:bg-brand-lavender-light;
+  }
+  .qt-th {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-ink-muted;
+  }
+  .qt-td {
+    @apply px-4 py-3 text-sm text-ink;
+  }
+}
